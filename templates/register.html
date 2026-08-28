@@ -1,11 +1,11 @@
 {% extends "layout.html" %}
 {% block content %}
 
-    <h2>Register</h2>
+    <h2 data-scroll-reveal>Register</h2>
 
-    {{message}}
+    <p data-scroll-reveal>{{message}}</p>
 
-    <form action="/register" enctype="multipart/form-data" method="POST">
+    <form action="/register" enctype="multipart/form-data" method="POST" data-scroll-reveal>
 
         <label for="fname">First name:</label><br>
             <input type="text" id="fname" name="fname" value="" required><br>
@@ -26,6 +26,12 @@
         <label for="profilephoto">Profile Photo:</label><br>
             <input type="file" name="file">
         <br>
+
+        <div class="form-check mt-3">
+            <input type="checkbox" id="terms" name="terms" class="form-check-input" required>
+            <label for="terms" class="form-check-label">I agree to the rental terms and safety requirements.</label>
+        </div>
+        <p class="small mt-2">You must follow all safety instructions, use the jetski responsibly, and accept responsibility for damage caused by misuse.</p>
 
         <input type="submit" value="Submit">
     </form> 

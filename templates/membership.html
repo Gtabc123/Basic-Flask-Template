@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block content %}
+    <section data-scroll-reveal>
+        <p class="eyebrow">Membership</p>
+        <h2>Choose your time on the water</h2>
+        <p>Register for free, then choose a membership before booking a jetski.</p>
+    </section>
+
+    {% if message %}
+        <div class="alert alert-info" role="alert" data-scroll-reveal>{{ message }}</div>
+    {% endif %}
+
+    {% if current %}
+        <div class="alert {% if current.status == 'active' %}alert-success{% else %}alert-warning{% endif %}" role="alert" data-scroll-reveal>
+            Your {{ current.plan }} membership is currently <strong>{{ current.status }}</strong>.
+        </div>
+    {% endif %}
+
+    <div class="membership-grid" data-scroll-reveal>
+        {% for plan in plans %}
+            <article class="membership-card {% if plan.slug == 'ultimate' %}membership-card-featured{% endif %}">
+                {% if plan.slug == 'ultimate' %}<span class="membership-badge">Most popular</span>{% endif %}
+                <p class="eyebrow">{{ plan.name }}</p>
+                <h3>{{ plan.price }} <small>{{ plan.period }}</small></h3>
+                <p>{{ plan.description }}</p>
+                <ul>
+                    {% for feature in plan.features %}<li>{{ feature }}</li>{% endfor %}
+                </ul>
+                <form method="post">
+                    <input type="hidden" name="plan" value="{{ plan.slug }}">
+                    <button type="submit" class="btn {% if plan.slug == 'ultimate' %}btn-danger{% else %}btn-outline-danger{% endif %}">Choose {{ plan.name }}</button>
+                </form>
+            </article>
+        {% endfor %}
+    </div>
+{% endblock %}

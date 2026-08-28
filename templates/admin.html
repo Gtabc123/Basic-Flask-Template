@@ -1,11 +1,11 @@
 {% extends "layout.html" %}
 {% block content %}
-    <h2>Admin</h2>
+    <h2 data-scroll-reveal>Admin</h2>
 
-    <p>Welcome {{session['name']}}</p>
+    <p data-scroll-reveal>Welcome {{session['name']}}</p>
 
     {% if results %}
-    <form action="/admin" method="POST">
+    <form action="/admin" method="POST" data-scroll-reveal>
         <table class="table usertable">
 
             <tr>
@@ -29,9 +29,103 @@
         <input type="Submit" value="Delete users">
     </form>
 
-    <br>
-    <form action="/backdoor" method="POST">
-        <input type="Submit" value="Hash passwords">
-    </form>
+    <h3 class="mt-5" data-scroll-reveal>Customer bookings</h3>
+    {% if bookings %}
+        <div class="table-responsive" data-scroll-reveal>
+            <table class="table table-striped usertable">
+                <thead>
+                    <tr>
+                        {% for columnname in bookings[0].keys() %}
+                            <th>{{ columnname }}</th>
+                        {% endfor %}
+                        <th>Update status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                        <tr>
+                            {% for value in booking.values() %}
+                                <td>{{ value }}</td>
+                            {% endfor %}
+                            <td>
+                                <form method="post" action="{{ url_for('admin') }}">
+                                    <input type="hidden" name="bookingid" value="{{ booking.bookingid }}">
+                                    <select name="booking_action" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Update booking status">
+                                        {% for status in ['confirmed', 'out_on_hire', 'completed', 'cancelled'] %}
+                                            <option value="{{ status }}" {% if booking.status == status %}selected{% endif %}>{{ status|replace('_', ' ')|title }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p data-scroll-reveal>No customer bookings yet.</p>
+    {% endif %}
+
+    <h3 class="mt-5" data-scroll-reveal>Memberships</h3>
+    {% if memberships %}
+        <div class="table-responsive" data-scroll-reveal>
+            <table class="table table-striped usertable">
+                <thead>
+                    <tr>
+                        {% for columnname in memberships[0].keys() %}<th>{{ columnname }}</th>{% endfor %}
+                        <th>Update status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for membership in memberships %}
+                        <tr>
+                            {% for value in membership.values() %}<td>{{ value }}</td>{% endfor %}
+                            <td>
+                                <form method="post" action="{{ url_for('admin') }}">
+                                    <input type="hidden" name="membershipid" value="{{ membership.membershipid }}">
+                                    <select name="membership_action" class="form-select form-select-sm" aria-label="Update membership status">
+                                        {% for status in ['pending', 'active', 'cancelled'] %}
+                                            <option value="{{ status }}" {% if membership.status == status %}selected{% endif %}>{{ status|title }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <button type="submit" class="btn btn-danger btn-sm mt-2">Save</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p data-scroll-reveal>No membership requests yet.</p>
+    {% endif %}
+
+    <h3 class="mt-5" data-scroll-reveal>Fleet stock management</h3>
+    <div class="table-responsive" data-scroll-reveal>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Marina</th>
+                    <th>Jetski model</th>
+                    <th>Total</th>
+                    <th>Available</th>
+                    <th>Reserved</th>
+                    <th>Out on hire</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in inventory %}
+                    <tr>
+                        <td>{{ row.marina }}</td>
+                        <td>{{ row.model }}</td>
+                        <td>{{ row.total }}</td>
+                        <td>{{ row.available }}</td>
+                        <td>{{ row.reserved }}</td>
+                        <td>{{ row.out_on_hire }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
 {% endblock %}

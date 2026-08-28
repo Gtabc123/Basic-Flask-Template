@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="booking-shell" data-scroll-reveal>
+        <div class="booking-details">
+            <p class="eyebrow">Membership booking</p>
+            <h2>Reserve your {{ model }}</h2>
+            <p class="booking-description">{{ model_details.description }}</p>
+            <img src="{{ url_for('static', filename='images/jetskis/' ~ model_details.image) }}" class="booking-main-image" data-gallery-main alt="{{ model }} jetski">
+            <div class="booking-thumbnails" data-gallery aria-label="More {{ model }} images">
+                <button type="button" class="gallery-thumbnail gallery-thumbnail-active" data-gallery-image="{{ url_for('static', filename='images/jetskis/' ~ model_details.image) }}" data-gallery-alt="{{ model }} jetski">
+                    <img src="{{ url_for('static', filename='images/jetskis/' ~ model_details.image) }}" alt="{{ model }} jetski thumbnail">
+                </button>
+                <button type="button" class="gallery-thumbnail" data-gallery-image="{{ url_for('static', filename='images/jetskis/jetskirental.jpg') }}" data-gallery-alt="Jetski rental on the water">
+                    <img src="{{ url_for('static', filename='images/jetskis/jetskirental.jpg') }}" alt="Jetski rental thumbnail">
+                </button>
+                <button type="button" class="gallery-thumbnail" data-gallery-image="{{ url_for('static', filename='images/jetskis/jetskiocean.jpg') }}" data-gallery-alt="Jetski riding across the ocean">
+                    <img src="{{ url_for('static', filename='images/jetskis/jetskiocean.jpg') }}" alt="Ocean jetski thumbnail">
+                </button>
+            </div>
+            <a href="{{ url_for('jetski_rental') }}" class="booking-back">&#8592; Back to fleet</a>
+        </div>
+
+        <div class="booking-form-panel">
+            <p class="eyebrow">Choose your session</p>
+            <h3>When are you riding?</h3>
+            {% if message %}
+                <div class="alert alert-danger" role="alert">{{ message }}</div>
+            {% endif %}
+
+            {% if has_booking %}
+                <a href="{{ url_for('my_bookings') }}" class="btn btn-danger">View My Booking</a>
+            {% elif available_locations %}
+                <form method="post" class="booking-form">
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Launch marina</label>
+                        <select id="location" name="location" class="form-select" required>
+                            <option value="" selected disabled>Select a marina</option>
+                            {% for location in available_locations %}
+                                <option value="{{ location.slug }}">{{ location.name }} ({{ location.area }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="duration" class="form-label">Rental duration</label>
+                        <select id="duration" name="duration" class="form-select" required>
+                            <option value="" selected disabled>Select a duration</option>
+                            <option value="one-hour">One hour</option>
+                            <option value="half-day">Half day (4 hours)</option>
+                            <option value="full-day">Full day (8 hours)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="hire-date" class="form-label">Hire date</label>
+                        <input type="date" id="hire-date" name="hire_date" class="form-control date-picker" min="{{ today }}" max="{{ booking_deadline }}" required>
+                        <small class="form-text text-muted">Bookings are available up to one month in advance.</small>
+                    </div>
+                    <button type="submit" class="btn btn-danger booking-submit">Check availability</button>
+                </form>
+            {% else %}
+                <div class="alert alert-warning" role="alert">This model is currently unavailable at every marina.</div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

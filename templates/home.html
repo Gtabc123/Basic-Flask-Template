@@ -1,8 +1,109 @@
 {% extends "layout.html" %}
 {% block content %}
-    <h2>Home</h2>
-    <p>{{session}}</p>
-    <p>Welcome {{session['name']}}</p>
-    {% include "profilephoto.html" %}
+    <section class="home-hero" data-scroll-reveal>
+        <img src="{{ url_for('static', filename='images/jetskis/jetskiocean.jpg') }}" alt="Jetski riding across the ocean">
+        <div class="home-hero-content">
+            <p class="eyebrow">Jetski hire, done your way</p>
+            <h1>Make waves.<br><span>Go further.</span></h1>
+            <p>Welcome {{ session['name'] }}. Pick your ski, choose your dates, and get out on the water.</p>
+            {% if 'userid' in session %}
+                <a href="{{ url_for('jetski_rental') }}" class="btn btn-danger btn-lg">Choose your jetski</a>
+            {% else %}
+                <div class="home-actions">
+                    <a href="{{ url_for('login') }}" class="btn btn-danger btn-lg">Sign in to book</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">Create an account</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="home-section" data-scroll-reveal>
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Current fleet</p>
+                <h2>Pick your pace</h2>
+            </div>
+            <p class="stock-note">{{ jetskis|sum(attribute='stock') }} skis ready to ride</p>
+        </div>
+        <div class="row g-4">
+            {% for jetski in jetskis %}
+                <div class="col-md-6 col-xl-3">
+                    <article class="card h-100 fleet-card">
+                        <img src="{{ url_for('static', filename='images/jetskis/' ~ jetski.image) }}" class="fleet-image" alt="{{ jetski.name }} jetski">
+                        <div class="card-body d-flex flex-column">
+                            <h3>{{ jetski.name }}</h3>
+                            <p class="stock-count">{{ jetski.stock }} available</p>
+                            {% if 'userid' in session %}
+                                <a href="{{ url_for('jetski_booking', model=jetski.slug) }}" class="btn btn-outline-danger mt-auto">Choose this jetski</a>
+                            {% else %}
+                                <a href="{{ url_for('login') }}" class="btn btn-outline-danger mt-auto">Sign in to book</a>
+                            {% endif %}
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="locations-section" data-scroll-reveal>
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Find your launch point</p>
+                <h2>Our locations</h2>
+            </div>
+            <p class="stock-note">{{ locations|length }} places to ride</p>
+        </div>
+        <div class="locations-grid">
+            {% for location in locations %}
+                <article class="location-card">
+                    <img src="{{ url_for('static', filename='images/jetskis/' ~ location.image) }}" alt="{{ location.name }} map">
+                    <div class="location-content">
+                        <p class="location-number">{{ location.number }}</p>
+                        <h3>{{ location.name }}</h3>
+                        <p class="location-area">{{ location.area }}</p>
+                        <div class="location-details">
+                            <p><span aria-hidden="true">&#128205;</span> {{ location.address }}</p>
+                            <p><span aria-hidden="true">&#127754;</span> {{ location.description }}</p>
+                            <p><span aria-hidden="true">&#9201;</span> Open for bookings</p>
+                            <div class="location-fleet">
+                                <p class="fleet-label">Fleet at this location</p>
+                                <table class="inventory-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Jetski model</th>
+                                            <th scope="col">Stock</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for jetski in location.fleet %}
+                                            <tr>
+                                                <td>{{ jetski.model }}</td>
+                                                <td>{{ jetski.quantity }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <a href="{{ url_for('jetski_rental') if 'userid' in session else url_for('login') }}" class="location-link">View booking options <span aria-hidden="true">&#8599;</span></a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="rental-callout" data-scroll-reveal>
+        <img src="{{ url_for('static', filename='images/jetskis/jetskirental.jpg') }}" alt="Jetski rental on the water">
+        <div>
+            <p class="eyebrow">Make it yours</p>
+            <h2>Ready for a day on the water?</h2>
+            <p>Choose your jetski, then select the rental duration and dates that work for you.</p>
+            {% if 'userid' in session %}
+                <a href="{{ url_for('jetski_rental') }}" class="btn btn-danger">Start a booking</a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-danger">Join to book</a>
+            {% endif %}
+        </div>
+    </section>
 
 {% endblock %}

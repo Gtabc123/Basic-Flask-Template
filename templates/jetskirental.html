@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2 data-scroll-reveal>Jetski Rental</h2>
+    <p data-scroll-reveal>Welcome {{ session['name'] }}. Choose a jetski rental option below.</p>
+
+    <h3 class="mt-4" data-scroll-reveal>Choose Your Jetski</h3>
+    <div class="row g-4" data-scroll-reveal>
+        <div class="col-md-6 col-xl-3">
+            <div class="card h-100 jetski-card">
+                <img src="/static/images/jetskis/gti-se-170.png" class="jetski-image" alt="GTI SE 170 jetski">
+                <div class="card-body d-flex flex-column">
+                    <h4 class="card-title">GTI SE 170</h4>
+                    <p class="card-text">A comfortable, versatile ride with a moderate thrill level. The GTI SE 170 is a great all-rounder for families, sightseeing, and riders who want a relaxed cruise with enough power for some fun.</p>
+                    <a href="{{ url_for('jetski_booking', model='gti-se-170') }}" class="btn btn-danger mt-auto">Choose GTI SE 170</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card h-100 jetski-card">
+                <img src="/static/images/jetskis/gti-130.png" class="jetski-image" alt="GTI 130 jetski">
+                <div class="card-body d-flex flex-column">
+                    <h4 class="card-title">GTI 130</h4>
+                    <p class="card-text">A smooth and approachable jetski for a low-to-moderate thrill level. The GTI 130 is ideal for beginners, casual cruising, and enjoying time on the water without an overwhelming performance focus.</p>
+                    <a href="{{ url_for('jetski_booking', model='gti-130') }}" class="btn btn-danger mt-auto">Choose GTI 130</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card h-100 jetski-card">
+                <img src="/static/images/jetskis/gtr-230.png" class="jetski-image" alt="GTR 230 jetski">
+                <div class="card-body d-flex flex-column">
+                    <h4 class="card-title">GTR 230</h4>
+                    <p class="card-text">A sporty, high-thrill option built for lively acceleration and sharper rides. The GTR 230 suits experienced riders who want to carve turns, cover distance quickly, and add excitement to their rental.</p>
+                    <a href="{{ url_for('jetski_booking', model='gtr-230') }}" class="btn btn-danger mt-auto">Choose GTR 230</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card h-100 jetski-card">
+                <img src="/static/images/jetskis/rxt-x-325.png" class="jetski-image" alt="RXT-X 325 jetski">
+                <div class="card-body d-flex flex-column">
+                    <h4 class="card-title">RXT-X 325</h4>
+                    <p class="card-text">Our most intense performance ride, offering an extreme thrill level for confident and experienced riders. The RXT-X 325 is made for fast open-water runs, aggressive cornering, and maximum adrenaline.</p>
+                    <a href="{{ url_for('jetski_booking', model='rxt-x-325') }}" class="btn btn-danger mt-auto">Choose RXT-X 325</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

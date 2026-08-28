@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="bookings-heading" data-scroll-reveal>
+        <div>
+            <p class="eyebrow">Your time on the water</p>
+            <h2>My Bookings</h2>
+            <p>Keep track of your upcoming and previous jetski hires.</p>
+        </div>
+        <a href="{{ url_for('jetski_rental') }}" class="btn btn-danger">Book another jetski</a>
+    </div>
+
+    {% if bookings %}
+        <div class="booking-feed" data-scroll-reveal>
+            {% for booking in bookings %}
+                <article class="booking-card">
+                    <div class="booking-card-date">
+                        <span><strong>{{ booking.month }}</strong>{{ booking.day }}</span>
+                    </div>
+                    <img src="{{ url_for('static', filename='images/jetskis/' ~ booking.image) }}" class="booking-card-image" alt="{{ booking.model }} jetski">
+                    <div class="booking-card-body">
+                        <div class="booking-card-topline">
+                            <span class="booking-status booking-status-{{ booking.status|default('pending') }}">{{ booking.status|default('pending')|replace('_', ' ')|title }}</span>
+                            <span class="booking-id">#{{ booking.bookingid }}</span>
+                        </div>
+                        <h3>{{ booking.model }}</h3>
+                        <dl class="booking-card-details">
+                            <div><dt>Hire date</dt><dd>{{ booking.start_date }}</dd></div>
+                            <div><dt>Marina</dt><dd>{{ booking.marina_name }}</dd></div>
+                            <div><dt>Duration</dt><dd>{{ booking.duration|replace('-', ' ')|title }}</dd></div>
+                        </dl>
+                        <form method="post" action="{{ url_for('delete_booking', bookingid=booking.bookingid) }}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Delete booking</button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="booking-empty" data-scroll-reveal>
+            <h3>No bookings yet</h3>
+            <p>Choose a jetski and reserve your next ride.</p>
+            <a href="{{ url_for('jetski_rental') }}" class="btn btn-danger">Choose a jetski</a>
+        </div>
+    {% endif %}
+{% endblock %}

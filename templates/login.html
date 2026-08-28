@@ -1,10 +1,10 @@
 {% extends "layout.html" %}
 {% block content %}
-    <h2>Login</h2>
+    <h2 data-scroll-reveal>Login</h2>
 
-    {{message}}
+    <p data-scroll-reveal>{{message}}</p>
 
-    <form action="/" method="POST">
+    <form action="{{ url_for('login') }}" method="POST" data-scroll-reveal>
         <label for="email">Email:</label><br>
             <input type="email" id="email" name="email" value="" required><br>
 

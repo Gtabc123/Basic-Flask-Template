@@ -19,5 +19,30 @@ CREATE TABLE messages (
    FOREIGN KEY(author) REFERENCES users(userid) ON DELETE CASCADE
 );
 
+CREATE TABLE bookings (
+   bookingid INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+   userid INTEGER NOT NULL,
+   model TEXT NOT NULL,
+   marina TEXT NOT NULL,
+   duration TEXT NOT NULL,
+   start_date DATE NOT NULL,
+   end_date DATE NOT NULL,
+   status TEXT NOT NULL DEFAULT 'confirmed' CHECK (status IN ('confirmed', 'out_on_hire', 'completed', 'cancelled')),
+   created_at DATETIME DEFAULT (datetime('now', 'localtime')),
+   FOREIGN KEY(userid) REFERENCES users(userid)
+);
+
+CREATE TABLE memberships (
+   membershipid INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+   userid INTEGER NOT NULL UNIQUE,
+   plan TEXT NOT NULL,
+   price TEXT NOT NULL,
+   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'active', 'cancelled')),
+   starts_at DATE,
+   ends_at DATE,
+   created_at DATETIME DEFAULT (datetime('now', 'localtime')),
+   FOREIGN KEY(userid) REFERENCES users(userid)
+);
+
 INSERT INTO users (email, firstname, lastname, password, permission) values
 ('admin@admin', 'Firstname', 'Lastname', 'admin', 'admin');
